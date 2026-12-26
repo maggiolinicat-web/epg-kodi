@@ -8,7 +8,11 @@ M3U = "https://iptv-org.github.io/iptv/countries/it.m3u"
 EPG = "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz"
 
 def download(url):
-    with urllib.request.urlopen(url, timeout=120) as r:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
+    with urllib.request.urlopen(req, timeout=120) as r:
         return r.read()
 
 def normalize(s):
